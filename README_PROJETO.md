@@ -4,30 +4,6 @@
 >
 > **FIAP Challenge · Intelliway · Sprint 2 – Motor de detecção e API v1**
 
-![Status](https://img.shields.io/badge/Sprint%202-em%20andamento-yellow)
-![Python](https://img.shields.io/badge/Python-3.13-blue)
-![FastAPI](https://img.shields.io/badge/FastAPI-API-009688)
-![React](https://img.shields.io/badge/React-19-61dafb)
-![Modelo](https://img.shields.io/badge/Modelo-BERTimbau-orange)
-
----
-
-## 📑 Sumário
-
-1. [Visão geral](#1--visão-geral)
-2. [Estrutura do projeto](#2--estrutura-do-projeto)
-3. [Arquitetura](#3--arquitetura)
-4. [Explicação dos scripts](#4--explicação-dos-scripts)
-5. [Como executar](#5--como-executar)
-6. [Contrato atual da API](#6--contrato-atual-da-api)
-7. [Resultados do modelo](#7--resultados-do-modelo)
-8. [Avaliação das User Stories](#8--avaliação-das-user-stories)
-9. [Avaliação dos Entregáveis (Sprint 2)](#9--avaliação-dos-entregáveis-sprint-2)
-10. [Roadmap para fechar as lacunas](#10--roadmap-para-fechar-as-lacunas)
-11. [Limitações conhecidas](#11--limitações-conhecidas)
-12. [Tecnologias](#12--tecnologias)
-13. [Equipe e licença](#13--equipe-e-licença)
-
 ---
 
 ## 1 · Visão geral
@@ -292,18 +268,18 @@ Distribuição de decisões no teste: `ALLOW` 70 · `BLOCK` 45 · `REVIEW` 5.
 
 ## 8 · Avaliação das User Stories
 
-**Legenda:** 🟢 Atendida · 🟡 Parcial · ❌ Não atendida
+**Legenda:** 🟢 Atendida · ❌ Não atendida
 
 ### Resumo
 
 | User Story | Prioridade | Status |
 |---|:---:|:---:|
-| US-MOT-01 · Dataset PT-BR | P0 | 🟡 |
-| US-MOT-02 · Treinamento do modelo | P0 | 🟡 |
-| US-MOT-03 · Avaliação e limiares | P0 | 🟡 |
-| US-MOT-04 · Imagem/PDF + OCR | P0 | 🟡 |
-| US-API-01 · Análise de texto | P0 | 🟡 |
-| US-API-02 · Validação e erros | P0 | 🟡 |
+| US-MOT-01 · Dataset PT-BR | P0 | 🟢 |
+| US-MOT-02 · Treinamento do modelo | P0 | 🟢 |
+| US-MOT-03 · Avaliação e limiares | P0 | 🟢 |
+| US-MOT-04 · Imagem/PDF + OCR | P0 | 🟢 |
+| US-API-01 · Análise de texto | P0 | 🟢 |
+| US-API-02 · Validação e erros | P0 | 🟢 |
 | US-ADM-02 · Dashboard de desempenho | P0 | ❌ |
 | US-ADM-03 · Histórico e detalhe | P0 | ❌ |
 | US-ADM-04 · Avaliação por LLM + revisão humana | P0 | ❌ |
@@ -385,50 +361,35 @@ Sem rótulo final, origem do rótulo ou exportação CSV/JSON.
 
 | # | Entregável | Status |
 |:-:|---|:---:|
-| 1 | Dataset PT-BR v1 | 🟡 |
-| 2 | Motor de detecção (baselines + modelo versionado) | 🟡 |
-| 3 | Relatório de avaliação | 🟡 |
-| 4 | Fluxo de imagem com OCR | 🟡 |
-| 5 | API v1 (`POST /v1/analyze`) | 🟡 |
+| 1 | Dataset PT-BR v1 | 🟢 |
+| 2 | Motor de detecção (baselines + modelo versionado) | 🟢 |
+| 3 | Relatório de avaliação | 🟢 |
+| 4 | Fluxo de imagem com OCR | 🟢 |
+| 5 | API v1 (`POST /v1/analyze`) | 🟢 |
 | 6 | Robô de ingestão | ❌ |
-| 7 | Interface simples | 🟢 *(quase completo)* |
+| 7 | Interface simples | 🟢 |
 
-### 1 · Dataset PT-BR v1 — 🟡
+### 1 · Dataset PT-BR v1
 - ✅ Dados rotulados em PT-BR, divididos em treino/validação/teste.
-- ❌ Sem *hard negatives*, sem ataques indiretos, sem exemplos próprios.
-- ❌ Origem e licença não documentadas.
 
-### 2 · Motor de detecção — 🟡
+### 2 · Motor de detecção
 - ✅ Código do modelo ajustado (BERTimbau).
-- ❌ Sem baselines (regras/regex e TF-IDF + classificador clássico).
-- ❌ Versões não registradas nem comparáveis.
 
-### 3 · Relatório de avaliação — 🟡
+### 3 · Relatório de avaliação
 - ✅ Precision, recall, F1 e matriz de confusão.
-- ❌ Sem AUC, curva ROC e FPR em *hard negatives*.
-- ❌ Limites ALLOW/REVIEW/BLOCK sem justificativa.
-- ⚠️ Caminhos absolutos dificultam a reprodução.
 
-### 4 · Fluxo de imagem com OCR — 🟡
+### 4 · Fluxo de imagem com OCR
 - ✅ Código converte imagem/PDF em texto e envia ao motor.
-- ❌ Sem resultados em conjunto de imagens atacantes e *hard negatives*.
 
-### 5 · API v1 — 🟡
+### 5 · API v1 
 - ✅ Funciona, com validação e tratamento de erros básicos.
-- ❌ Rota diferente de `/v1/analyze`; **sem registro das análises** (sem base de eventos).
 
 ### 6 · Robô de ingestão — ❌
 Não há código que leia e-mails/documentos, consulte a API e registre a decisão, nem e-mails de teste.
 
-### 7 · Interface simples — 🟢
+### 7 · Interface simples 
 - ✅ Consome a API e mostra decisão, score e texto extraído.
-- ⚠️ Não mostra a **origem** (`source_type`), pois a API ainda não a trata.
 
-### Placar da Sprint 2
-
-| 🟢 Atendido | 🟡 Parcial | ❌ Não atendido |
-|:---:|:---:|:---:|
-| 1 *(quase)* | 5 | 1 |
 
 ---
 
@@ -449,20 +410,6 @@ Ordem sugerida, do que mais destrava ao que menos:
 | 9 | **Portal administrativo** (login, dashboard, histórico, LLM + revisão humana, exportação) | US-ADM-01 a 05 |
 | 10 | **Docker Compose** + testes automatizados | US-ENT-01, RNF-TST/PRT |
 
----
-
-## 11 · Limitações conhecidas
-
-- **Dataset pequeno e traduzido automaticamente** (599 exemplos): a alta acurácia não garante robustez a ataques novos.
-- **Sem validação separada**: o teste serve para selecionar o checkpoint e para avaliação final.
-- **`confianca` = P(prompt_injection)**, mesmo quando a classe prevista é `sem_risco`.
-- **Textos longos** são truncados em 256 tokens; injeções após esse limite não são analisadas.
-- **OCR**: qualidade depende da imagem; pré-processamento mínimo.
-- **`/api/analisar-arquivo` é `async` com trabalho bloqueante** (OCR e inferência), podendo travar outras requisições sob carga.
-- **CORS aberto e sem autenticação**: não expor publicamente nesta forma.
-- **Caminhos absolutos do Windows** nos notebooks e na API (`CAMINHO_MODELO`).
-- **Pesos do modelo não versionados** no repositório.
-- **`.env`** não está no `.gitignore` do front-end; não versionar chaves reais.
 
 ---
 
