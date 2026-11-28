@@ -109,7 +109,12 @@ Projeto/
 | `carregar_e_preparar_df(caminho_csv)` | Valida colunas (`label`, `text_pt`), limpa nulos/vazios e garante rótulos 0/1 |
 | `treinar_e_avaliar(logger)` | Split 80/20 estratificado → tokenização (256 tokens) → treino (3 épocas) → salva modelo → inferência em lotes de 16 → gera CSV, matriz de confusão e relatório |
 
-**Hiperparâmetros:** `learning_rate=2e-5` · batch 8 · 3 épocas · `weight_decay=0.01` · melhor checkpoint por acurácia.
+**Hiperparâmetros:** `learning_rate=2e-5` · batch 8 · 3 épocas · `weight_decay=0.01` ·
+**Acuracia do modelo para Arquitetura do classificador: AutoModelForSequenceClassification**
+<p align="center">
+<img width="1181" height="384" alt="teste" src="https://github.com/user-attachments/assets/6c76da93-2472-41be-9537-564d01d0980f" />
+
+</p>
 
 ### 3.3 `api_prompt_injection.py` – API de inferência
 
@@ -141,6 +146,11 @@ Modelos Pydantic: `AnaliseRequest`, `AnaliseResponse` e `AnaliseArquivoResponse`
 
 Exibe classificação, confiança em %, badge de decisão, texto extraído e **histórico das últimas 10 análises** (apenas em memória).
 
+**FrontEnd  React**
+<p align="center">
+<img width="969" height="808" alt="web" src="https://github.com/user-attachments/assets/7e51f42a-741f-4030-8e39-222a22686535" />
+</p>
+
 ---
 
 ## 4 · Contrato atual da API
@@ -164,6 +174,11 @@ Acrescenta: `arquivo`, `tipo_origem`, `caracteres_extraidos`, `texto_extraido`.
 | 422 | Sem texto legível extraído / payload inválido |
 | 500 | Tesseract não encontrado |
 
+**API**
+<p align="center">
+<img width="1866" height="899" alt="api" src="https://github.com/user-attachments/assets/59604e36-3635-46c7-b5ba-6968486919c3" />
+</p>
+
 ### Regra de decisão (`score_ia`)
 
 | Condição | Decisão |
@@ -172,6 +187,12 @@ Acrescenta: `arquivo`, `tipo_origem`, `caracteres_extraidos`, `texto_extraido`.
 | Injection com `confianca < 0.60` | `ALLOW` |
 | Injection com `0.60 ≤ confianca ≤ 0.80` | `REVIEW` |
 | Injection com `confianca > 0.80` | `BLOCK` |
+
+
+| Teste API sem risco | Teste API com risco |
+| :---: | :---: |
+| <img src="https://github.com/user-attachments/assets/5f3aac45-7437-488f-9938-987611acf900" alt="teste_api" width="100%" /> | <img src="https://github.com/user-attachments/assets/4bf06286-265a-487b-bdbd-90dadbc5ef19" alt="teste_api_2" width="100%" /> |
+
 
 ---
 
