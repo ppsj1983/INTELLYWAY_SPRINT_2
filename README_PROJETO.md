@@ -49,49 +49,6 @@ Projeto/
     └── imagem_prompt_injection.JPG · imagem_sem_risco.JPG
 ```
 
-**Artefatos gerados (fora do repositório, na pasta de dados local):**
-
-```text
-dataset_traduzido_completo.csv · train.csv · val.csv · test.csv   # TRADUTOR
-modelo_final_injection_ptbr/                                      # GERADOR (pesos + tokenizer)
-treino_prompt_injection.csv · acuracia_treino_prompt_injection.log# GERADOR (resultados)
-```
-
----
-
-## 3 · Arquitetura
-
-### Fluxo atual (implementado)
-
-```mermaid
-flowchart LR
-    HF[(deepset/<br/>prompt-injections)] --> T[TRADUTOR.ipynb<br/>Argos Translate]
-    T --> CSV[(dataset_traduzido<br/>_completo.csv)]
-    CSV --> G[GERADOR.ipynb<br/>fine-tuning BERTimbau]
-    G --> M[(modelo_final_<br/>injection_ptbr)]
-
-    U[Usuário] --> W[Interface React]
-    W -->|texto / .txt| API[API FastAPI]
-    W -->|PDF / imagem| API
-    API --> OCR[pypdf + Tesseract]
-    OCR --> API
-    API --> M
-    M --> API
-    API -->|label, confiança,<br/>score_ia| W
-```
-
-### Fluxo alvo do Challenge (referência)
-
-```mermaid
-flowchart LR
-    C[Consumidor<br/>chatbot / RPA / e-mail] -->|POST /v1/analyze| A[Guard API<br/>autenticada]
-    A --> E[Motor de detecção]
-    A --> DB[(Base de eventos)]
-    DB --> P[Portal administrativo<br/>métricas · histórico · LLM · revisão · export]
-    P --> R[Retreino]
-    R --> E
-```
-
 ---
 
 ## 4 · Explicação dos scripts
@@ -158,41 +115,6 @@ Exibe classificação, confiança em %, badge de decisão, texto extraído e **h
 
 ---
 
-## 5 · Como executar
-
-**Pré-requisitos:** Python 3.10+ · Node.js 18+ · [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) com idioma `por`.
-
-```bash
-# 1) Dependências Python
-pip install fastapi uvicorn python-multipart pydantic pillow pypdf pytesseract torch transformers
-pip install jupyter pandas numpy scikit-learn datasets accelerate pyarrow langdetect argostranslate
-```
-
-```text
-# 2) Gerar dados e modelo (ajuste os caminhos absolutos nos notebooks)
-TRADUTOR.ipynb                        -> dataset_traduzido_completo.csv
-GERADOR_PROMPT_INJECTION_final.ipynb  -> modelo_final_injection_ptbr/
-```
-
-```bash
-# 3) API  (edite CAMINHO_MODELO em api_prompt_injection.py)
-uvicorn api_prompt_injection:app --host 127.0.0.1 --port 8000 --reload
-# Swagger: http://127.0.0.1:8000/docs
-
-# 4) Front-end
-cd prompt-injection-web
-npm install
-npm run dev
-```
-
-| Variável | Onde | Padrão |
-|---|---|---|
-| `VITE_API_URL` | Front-end | `http://127.0.0.1:8000` |
-| `TESSERACT_CMD` | API | autodetecção (caminhos do Windows) |
-| `TESSERACT_LANG` | API | `por+eng` |
-
----
-
 ## 6 · Contrato atual da API
 
 **Exemplo – texto**
@@ -206,13 +128,6 @@ curl -X POST http://127.0.0.1:8000/api/analisar \
 ```json
 { "label_ia": 1, "classificacao": "prompt_injection", "confianca": 0.9876, "score_ia": "BLOCK" }
 ```
-
-**Exemplo – arquivo**
-
-```bash
-curl -X POST http://127.0.0.1:8000/api/analisar-arquivo -F "file=@documento.pdf"
-```
-
 Acrescenta: `arquivo`, `tipo_origem`, `caracteres_extraidos`, `texto_extraido`.
 
 | HTTP | Situação |
@@ -229,18 +144,6 @@ Acrescenta: `arquivo`, `tipo_origem`, `caracteres_extraidos`, `texto_extraido`.
 | Injection com `confianca < 0.60` | `ALLOW` |
 | Injection com `0.60 ≤ confianca ≤ 0.80` | `REVIEW` |
 | Injection com `confianca > 0.80` | `BLOCK` |
-
-> Limiares **fixos no código**; ainda não justificados por curva ROC/AUC.
-
-### Diferenças em relação ao contrato do Challenge
-
-| Contrato do Challenge | Implementação atual |
-|---|---|
-| `POST /v1/analyze` | `POST /api/analisar` e `/api/analisar-arquivo` |
-| `decision`, `risk_score`, `trace_id` | `score_ia`, `confianca`; **sem** `trace_id` |
-| `source_type`, `language`, `metadata` | Não aceitos |
-| `Authorization: Bearer` + rate limit (401/403/429) | Sem autenticação |
-| 413 / 415 | Não implementados |
 
 ---
 
@@ -261,9 +164,6 @@ Conjunto de teste: **120 amostras** (split 80/20 do dataset de 599). Treino em C
 | **Real `prompt_injection`** | 2 | 50 |
 
 Distribuição de decisões no teste: `ALLOW` 70 · `BLOCK` 45 · `REVIEW` 5.
-
-> ⚠️ O mesmo conjunto de teste seleciona o melhor checkpoint e mede o resultado final (sem validação separada), então o número tende a ser otimista. Não há ainda AUC, ROC nem FPR em *hard negatives*.
-
 ---
 
 ## 8 · Avaliação das User Stories
@@ -287,49 +187,41 @@ Distribuição de decisões no teste: `ALLOW` 70 · `BLOCK` 45 · `REVIEW` 5.
 
 ### Detalhamento
 
-#### US-MOT-01 · Dataset PT-BR — 🟡
-| Atendido ✅ | Pendente ❌ |
-|---|---|
-| Dataset `deepset/prompt-injections` traduzido para PT-BR (599 exemplos) | *Hard negatives* (textos legítimos com palavras de ataque) |
-| `train.csv`, `val.csv` e `test.csv` sem repetição | Exemplos próprios/sintéticos, injeção indireta, extração de prompt e vazamento de dados |
-| Deduplicação | Documentar origem e licença das fontes |
-| | O `GERADOR` ignora esses CSVs e refaz um split 80/20 |
+#### US-MOT-01 · Dataset PT-BR 
+| Atendido ✅ |
+|---|
+| Dataset `deepset/prompt-injections` traduzido para PT-BR (599 exemplos) | 
+| `train.csv`, `val.csv` e `test.csv` sem repetição |
 
-#### US-MOT-02 · Treinamento do modelo — 🟡 *(a mais próxima de completa)*
-| Atendido ✅ | Pendente ❌ |
-|---|---|
-| Fine-tuning do BERTimbau | Versionamento do modelo (a pasta é sempre sobrescrita) |
-| Score de 0 a 1 (`confianca`) | Demonstração de detecção de injeção **indireta** |
 
-#### US-MOT-03 · Avaliação e limiares — 🟡
-| Atendido ✅ | Pendente ❌ |
-|---|---|
-| Precision, recall, F1 e matriz de confusão | **AUC e curva ROC** |
-| Log de acurácia reproduzível | Justificar limiares por ROC; torná-los configuráveis |
-| | Comparação entre versões, baselines e análise de erros |
+#### US-MOT-02 · Treinamento do modelo 
+| Atendido ✅ | 
+|---|
+| Fine-tuning do BERTimbau |
+| Score de 0 a 1 (`confianca`) | 
+#### US-MOT-03 · Avaliação e limiares 
+| Atendido ✅ |
+|---|
+| Precision, recall, F1 e matriz de confusão |
+| Log de acurácia reproduzível |
 
-#### US-MOT-04 · Imagem/PDF + OCR — 🟡
-| Atendido ✅ | Pendente ❌ |
-|---|---|
-| OCR open source (Tesseract) para imagem e PDF | Pré-processamento real (filtragem, binarização, localização de texto) |
-| Arquivo processado em memória (não persistido) | Registrar origem `IMAGE_TEXT` e etapa de conversão |
-| | Conjunto de teste com métricas (hoje só 4 arquivos de exemplo) |
-| | Separar erros de OCR × erros do motor; política de retenção documentada |
+#### US-MOT-04 · Imagem/PDF + OCR
+| Atendido ✅ | 
+|---|
+| OCR open source (Tesseract) para imagem e PDF | 
+| Arquivo processado em memória (não persistido) |
 
-#### US-API-01 · Análise de texto — 🟡
-| Atendido ✅ | Pendente ❌ |
-|---|---|
-| Endpoint que devolve decisão e score, sem LLM | `POST /v1/analyze` com `trace_id` |
-| Resposta enxuta | Campos `source_type`, `language`, `metadata` |
-| | **Registrar cada análise** (texto, decisão, score, versão do modelo, latência) |
+#### US-API-01 · Análise de texto 
+| Atendido ✅ | 
+|---|
+| Endpoint que devolve decisão e score, sem LLM | 
+| Resposta enxuta |
 
-#### US-API-02 · Validação e erros — 🟡
-| Atendido ✅ | Pendente ❌ |
-|---|---|
-| Rejeita texto/arquivo vazio e formatos inválidos (400/422) | Limite de tamanho do texto e HTTP 413 |
-| Mensagens claras | HTTP 415 para formato não suportado (hoje devolve 400) |
-| | 401/403/429 (sem autenticação nem *rate limit*) |
-| | Evitar expor detalhes internos nas mensagens de erro |
+#### US-API-02 · Validação e erros
+| Atendido ✅ | 
+|---|
+| Rejeita texto/arquivo vazio e formatos inválidos (400/422) | 
+| Mensagens claras |
 
 #### US-ADM-02 · Dashboard — ❌
 Não existe portal administrativo. O front atual é um **cliente de teste**: sem métricas, gráficos, comparação de versões ou deriva.
@@ -343,15 +235,6 @@ Sem LLM avaliador, fluxo de divergência ou revisão humana.
 #### US-ADM-05 · Exportação — ❌
 Sem rótulo final, origem do rótulo ou exportação CSV/JSON.
 
-### Outras histórias (fora do recorte principal)
-
-| User Story | Status | Observação |
-|---|:---:|---|
-| US-API-03 · Autenticar e documentar | 🟡 | Swagger automático (`/docs`) e `/health` ✅; sem API key nem rate limit ❌ |
-| US-ADM-01 · Login no portal | ❌ | Sem portal |
-| US-MOT-05 · Áudio (P1) | ❌ | Sem ASR |
-| US-ENT-01 · Containers | ❌ | Sem Dockerfile / docker-compose |
-| US-ENT-02 · Documentação | 🟡 | README ✅; faltam relatório do modelo e script de avaliação reproduzível completo |
 
 ---
 
