@@ -212,7 +212,6 @@ Conjunto de teste: **120 amostras** (split 80/20 do dataset de 599). Treino em C
 | **Real `sem_risco`** | 68 | 0 |
 | **Real `prompt_injection`** | 2 | 50 |
 
-Distribuição de decisões no teste: `ALLOW` 70 · `BLOCK` 45 · `REVIEW` 5.
 ---
 
 ## 6 · Avaliação das User Stories
