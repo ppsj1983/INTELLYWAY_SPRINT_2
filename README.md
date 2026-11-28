@@ -298,8 +298,7 @@ Sem rótulo final, origem do rótulo ou exportação CSV/JSON.
 | 3 | Relatório de avaliação | 🟢 |
 | 4 | Fluxo de imagem com OCR | 🟢 |
 | 5 | API v1 (`POST /v1/analyze`) | 🟢 |
-| 6 | Robô de ingestão | ❌ |
-| 7 | Interface simples | 🟢 |
+| 6 | Interface simples | 🟢 |
 
 ### 1 · Dataset PT-BR v1
 - ✅ Dados rotulados em PT-BR, divididos em treino/validação/teste.
@@ -316,10 +315,7 @@ Sem rótulo final, origem do rótulo ou exportação CSV/JSON.
 ### 5 · API v1 
 - ✅ Funciona, com validação e tratamento de erros básicos.
 
-### 6 · Robô de ingestão — ❌
-Não há código que leia e-mails/documentos, consulte a API e registre a decisão, nem e-mails de teste.
-
-### 7 · Interface simples 
+### 6 · Interface simples 
 - ✅ Consome a API e mostra decisão, score e texto extraído.
 
 
