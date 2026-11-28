@@ -43,7 +43,7 @@ Este projeto implementa, de forma **independente e desacoplada** de qualquer sis
 | **Interface web (React)** | Cliente de teste que consome a API e exibe o resultado |
 
 **Rótulos:** `0 = sem_risco` · `1 = prompt_injection`
-**Decisões:** `ALLOW` · `REVIEW` · `BLOCK` (ver [regra de decisão](#regra-de-decisão-score_ia))
+**Decisões:** `ALLOW` · `REVIEW` · `BLOCK` 
 
 ---
 
@@ -74,9 +74,9 @@ Projeto/
 
 ---
 
-## 4 · Explicação dos scripts
+## 3 · Explicação dos scripts
 
-### 4.1 `TRADUTOR.ipynb` – Preparação do dataset
+### 3.1 `TRADUTOR.ipynb` – Preparação do dataset
 
 **Objetivo:** produzir um dataset 100% em português, deduplicado e dividido, traduzindo **localmente** (sem API paga) com Argos Translate.
 
@@ -93,7 +93,7 @@ Projeto/
 
 **Resultado registrado:** 662 registros originais → **599** após limpeza (419 treino · 90 validação · 90 teste).
 
-### 4.2 `GERADOR_PROMPT_INJECTION_final.ipynb` – Treinamento e avaliação
+### 3.2 `GERADOR_PROMPT_INJECTION_final.ipynb` – Treinamento e avaliação
 
 **Objetivo:** ajustar o BERTimbau como classificador binário e avaliar no conjunto de teste.
 
@@ -106,7 +106,7 @@ Projeto/
 
 **Hiperparâmetros:** `learning_rate=2e-5` · batch 8 · 3 épocas · `weight_decay=0.01` · melhor checkpoint por acurácia.
 
-### 4.3 `api_prompt_injection.py` – API de inferência
+### 3.3 `api_prompt_injection.py` – API de inferência
 
 **Objetivo:** servir o modelo por HTTP e aceitar texto, PDF e imagem.
 
@@ -122,7 +122,7 @@ Projeto/
 
 Modelos Pydantic: `AnaliseRequest`, `AnaliseResponse` e `AnaliseArquivoResponse`. CORS aberto (`*`).
 
-### 4.4 `prompt-injection-web/` – Interface React
+### 3.4 `prompt-injection-web/` – Interface React
 
 | Elemento (`App.jsx`) | Descrição |
 |---|---|
@@ -138,7 +138,7 @@ Exibe classificação, confiança em %, badge de decisão, texto extraído e **h
 
 ---
 
-## 6 · Contrato atual da API
+## 4 · Contrato atual da API
 
 **Exemplo – texto**
 
@@ -170,7 +170,7 @@ Acrescenta: `arquivo`, `tipo_origem`, `caracteres_extraidos`, `texto_extraido`.
 
 ---
 
-## 7 · Resultados do modelo
+## 5 · Resultados do modelo
 
 Conjunto de teste: **120 amostras** (split 80/20 do dataset de 599). Treino em CPU, ~24 min.
 
@@ -189,7 +189,7 @@ Conjunto de teste: **120 amostras** (split 80/20 do dataset de 599). Treino em C
 Distribuição de decisões no teste: `ALLOW` 70 · `BLOCK` 45 · `REVIEW` 5.
 ---
 
-## 8 · Avaliação das User Stories
+## 6 · Avaliação das User Stories
 
 **Legenda:** 🟢 Atendida · ❌ Não atendida
 
@@ -261,7 +261,7 @@ Sem rótulo final, origem do rótulo ou exportação CSV/JSON.
 
 ---
 
-## 9 · Avaliação dos Entregáveis (Sprint 2)
+## 7 · Avaliação dos Entregáveis (Sprint 2)
 
 > **Sprint 2:** construção do motor de detecção e da primeira versão da API.
 
@@ -299,7 +299,7 @@ Não há código que leia e-mails/documentos, consulte a API e registre a decis�
 
 ---
 
-## 10 · Roadmap para fechar as lacunas
+## 8 · Roadmap para fechar as lacunas
 
 Ordem sugerida, do que mais destrava ao que menos:
 
@@ -319,7 +319,7 @@ Ordem sugerida, do que mais destrava ao que menos:
 
 ---
 
-## 12 · Tecnologias
+## 9 · Tecnologias
 
 **IA / Back-end:** Python · FastAPI · Uvicorn · PyTorch · Hugging Face Transformers & Datasets · scikit-learn · pypdf · Pillow · pytesseract (Tesseract OCR)
 
