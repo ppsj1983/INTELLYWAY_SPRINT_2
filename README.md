@@ -19,7 +19,8 @@
 
 ## 👩🏻‍💻 Linha de Pesquisa: Segurança de IA
  
-## 👩🏻‍💻 Sprint 1, estruturação da base do projeto, focando na compreensão do problema e das ameaças, no planejamento do dataset em PT-BR, na definição da arquitetura do serviço e na escolha de quais User Stories
+## 👩🏻‍💻 Sprint 2,  deverá ser entregue a segunda etapa do projeto, correspondente à construção do motor de detecção e da primeira versão da API. O objetivo desta entrega é demonstrar que o grupo transformou o planejamento da Sprint 1 em um motor treinado, avaliado e consumível por API, com evidências mensuráveis de desempenho em PT-BR.
+
 # 🛡️ Prompt Injection Guard – PT-BR
 
 > Serviço de detecção de **Prompt Injection / Prompt Hacking** em Português do Brasil, com motor de classificação baseado em BERT, API REST e interface web de teste.
