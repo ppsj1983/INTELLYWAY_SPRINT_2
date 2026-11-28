@@ -93,6 +93,11 @@ Projeto/
 
 **Resultado registrado:** 662 registros originais → **599** após limpeza (419 treino · 90 validação · 90 teste).
 
+**Importação da base de Referencia para treinamento do modelo, fonte: "deepset/prompt-injections"**
+<p align="center">
+<img width="699" height="244" alt="deepset" src="https://github.com/user-attachments/assets/62d7c288-c8cf-42f4-9f10-1afbe5eedb83" />
+</p>
+
 ### 3.2 `GERADOR_PROMPT_INJECTION_final.ipynb` – Treinamento e avaliação
 
 **Objetivo:** ajustar o BERTimbau como classificador binário e avaliar no conjunto de teste.
