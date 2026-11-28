@@ -1,3 +1,25 @@
+# FIAP - Faculdade de Informática e Administração Paulista
+
+<p align="center">
+<img width="600" height="150" alt="Image" src="https://github.com/user-attachments/assets/5746c27f-0276-4eb3-b7da-6f249578a58d" /></a>
+</p>
+
+<br>
+
+# 🎓 Graduação ON em Inteligência Artificial  
+## 📚  CHALLENGE INTELLIWAY
+
+## 👨‍🎓 Integrantes: 
+- <a href="https://www.linkedin.com/in/paulo-pereira-de-souza-junior-mba-msc-0b497825/">Paulo Pereira de Souza Junior</a>
+
+## 👨‍🎓 Apresentacao: 
+- <a href="https://youtu.be/xR4rtQ4Wquw">Video Apresentação - YOUTUBE</a>
+
+## 👩🏻‍💻 CO objetivo deste Challenge é desenvolver um serviço de segurança, independente e consumido por API, capaz de detectar tentativas de prompt injection em Português do Brasil e devolver uma decisão clara para o sistema que o consulta
+
+## 👩🏻‍💻 Linha de Pesquisa: Segurança de IA
+ 
+## 👩🏻‍💻 Sprint 1, estruturação da base do projeto, focando na compreensão do problema e das ameaças, no planejamento do dataset em PT-BR, na definição da arquitetura do serviço e na escolha de quais User Stories
 # 🛡️ Prompt Injection Guard – PT-BR
 
 > Serviço de detecção de **Prompt Injection / Prompt Hacking** em Português do Brasil, com motor de classificação baseado em BERT, API REST e interface web de teste.
