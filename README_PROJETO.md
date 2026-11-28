@@ -306,13 +306,3 @@ Ordem sugerida, do que mais destrava ao que menos:
 
 ---
 
-## 13 · Equipe e licença
-
-| | |
-|---|---|
-| **Instituição** | FIAP – Challenge em parceria com a Intelliway |
-| **Equipe** | _preencher nomes e RMs_ |
-| **Licença** | _definir (ex.: MIT)_ |
-| **Licenças de terceiros** | Verificar e documentar as licenças do dataset `deepset/prompt-injections` e do modelo `neuralmind/bert-base-portuguese-cased` |
-
-> Documentação técnica detalhada de cada script (função a função): ver [`README_IA.md`](./README_IA.md).
